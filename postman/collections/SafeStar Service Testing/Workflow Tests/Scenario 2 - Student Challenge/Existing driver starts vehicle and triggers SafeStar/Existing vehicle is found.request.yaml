@@ -17,9 +17,15 @@ auth:
     header: "{}"
 scripts:
   - type: afterResponse
-    code: |-
-      pm.test("Status code is 200", function () {
-          pm.response.to.have.status(200);
+    code: |+
+      const qa_workshop_package = pm.require('@postvehicle-enterprise-team-f022553b-16c8-4af3-84fd-3c21e7b4/qa_workshop_package');
+      pm.test("Validate VIN", function () {
+          const jsonData = pm.response.json();
+          pm.expect(qa_workshop_package.isValidVIN(jsonData.vehicle.vin)).to.be.true;
       });
+
     language: text/javascript
+    packages:
+      "@postvehicle-enterprise-team-f022553b-16c8-4af3-84fd-3c21e7b4/qa_workshop_package":
+        id: 019e49b4-fb33-7d92-ae22-2ce68749c935
 order: 2000
